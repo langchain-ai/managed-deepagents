@@ -1,5 +1,83 @@
 # Changelog
 
+## [0.10.7](https://github.com/langchain-ai/managed-deepagents-sdk/compare/v0.10.6...v0.10.7) (2026-11-26)
+
+
+### Bug Fixes
+
+* **mda:** open the sandbox unbound when the Agent Server host name does not exist ([177fc5e](https://github.com/langchain-ai/managed-deepagents-sdk/commit/177fc5e6dafa67df3c7650ac764f55b4f129e6b6))
+
+
+### Chores
+
+* **mda:** bump langgraph-api to 0.19.0rc10 ([789a021](https://github.com/langchain-ai/managed-deepagents-sdk/commit/789a021bf972e96c108b19ce18d97b37ed50e8ef))
+* **mda:** bump langgraph-api to 0.19.0rc11 ([d8d51bb](https://github.com/langchain-ai/managed-deepagents-sdk/commit/d8d51bb4cbde956eeed7cb55f06b2e4d51238d6c))
+
+
+### Documentation
+
+* **mda:** drop the PyPI hosts note from the browser allow list docs ([dd3f8b0](https://github.com/langchain-ai/managed-deepagents-sdk/commit/dd3f8b07cd0882ffa90f4bbe253fc5e518460b47))
+
+
+### Build System
+
+* **deps:** patch undici to 7.30.2 in MDA Slack and Supabase examples ([68d1598](https://github.com/langchain-ai/managed-deepagents-sdk/commit/68d1598123d567136ed5bc22b883ece538e742f2))
+
+## [0.10.6](https://github.com/langchain-ai/managed-deepagents-sdk/compare/v0.10.5...v0.10.6) (2026-11-25)
+
+
+### Features
+
+* **mda:** build the sandbox recipe from sandbox/Dockerfile ([4ee5b51](https://github.com/langchain-ai/managed-deepagents-sdk/commit/4ee5b5155815eaf4fb397bf210732e321393bf22))
+* **mda:** pull private FROM images in a sandbox/Dockerfile build ([b2dabd8](https://github.com/langchain-ai/managed-deepagents-sdk/commit/b2dabd842d9f83aa08767662dc96e5cd195305c5))
+* **mda:** resolve a run's sandbox options per run ([d6c0996](https://github.com/langchain-ai/managed-deepagents-sdk/commit/d6c0996a7086887875b09902d6956c8b98915f60))
+* **mda:** send the agent access token on Gateway calls made with any login ([a454f72](https://github.com/langchain-ai/managed-deepagents-sdk/commit/a454f7236ed9fc163f649492a303b169f2083acd))
+
+
+### Bug Fixes
+
+* **mda:** bind each thread to its sandbox and never recreate it ([ed08dff](https://github.com/langchain-ai/managed-deepagents-sdk/commit/ed08dffa15a53d01c7632e1f7c7b82270ed1962b))
+* **mda:** classify only coordinator-launched workers as subagents ([b640ab4](https://github.com/langchain-ai/managed-deepagents-sdk/commit/b640ab4b65c0f8bf53548ee877eec080fadbe73d))
+* **mda:** forward unmentioned bot messages to MDA Slack channels ([8310ead](https://github.com/langchain-ai/managed-deepagents-sdk/commit/8310eade8b7b922bc6ac38c507b6ce6d9e579694))
+* **mda:** link user and assistant memory repos to their agent ([6687a7d](https://github.com/langchain-ai/managed-deepagents-sdk/commit/6687a7da8f699d21d2a34e99a4368cb071aa418c))
+* **mda:** read Fleet agents through /api on self-hosted for mda init --from ([7bcb0b9](https://github.com/langchain-ai/managed-deepagents-sdk/commit/7bcb0b952f159796530f43b7504bbbdef17f1ca2))
+* **mda:** recover from stale Stagehand browser runtimes ([98a76a7](https://github.com/langchain-ai/managed-deepagents-sdk/commit/98a76a702dcc379b2e9d3b47bea1e5bebe8c1739))
+* **mda:** remove the separate organization entitlement gate ([92763d2](https://github.com/langchain-ai/managed-deepagents-sdk/commit/92763d23e8d92a25fc8f0b0c9c7733ea1672efa5))
+* **mda:** report a refused endpoint_url instead of blaming Slack credentials ([eb2f02a](https://github.com/langchain-ai/managed-deepagents-sdk/commit/eb2f02a2ff7f0686429456e68b76efb932293abb))
+* **mda:** run the local stack from the enclosing langchainplus checkout ([c54951e](https://github.com/langchain-ai/managed-deepagents-sdk/commit/c54951ecbf6ad6712ffe3dbbb8e7389f179dbed5))
+
+
+### Performance Improvements
+
+* **mda:** create managed browsers at the API's 1x default ([574917b](https://github.com/langchain-ai/managed-deepagents-sdk/commit/574917b5644d2b59ac0cc5916b26770d52186ba5))
+* **mda:** load Tool Gateway servers concurrently and cache them per caller ([5daa1a3](https://github.com/langchain-ai/managed-deepagents-sdk/commit/5daa1a383589487eb297daad8a10251b94c28d63))
+* **mda:** skip Slack attachment staging when a thread has no files ([77525ae](https://github.com/langchain-ai/managed-deepagents-sdk/commit/77525ae11178edf856c0878b6caa7c17ffc24e7a))
+
+
+### Chores
+
+* **mda:** bump langgraph-api to 0.19.0rc6 ([21ec2ee](https://github.com/langchain-ai/managed-deepagents-sdk/commit/21ec2eef1337f9dd2f158fce309275d14a303fcd))
+* **mda:** bump langgraph-api to 0.19.0rc8 ([bd0f9cf](https://github.com/langchain-ai/managed-deepagents-sdk/commit/bd0f9cfc3a1ad3722e35e0dc7837ff56c405b2bd))
+* **mda:** bump langgraph-api to 0.19.0rc9 ([ed64767](https://github.com/langchain-ai/managed-deepagents-sdk/commit/ed6476712ac05fe38035c3f8a3cecfc0ae6f3205))
+
+
+### Documentation
+
+* **mda:** explain [quiet] replies for Slack trigger modes ([8cb697d](https://github.com/langchain-ai/managed-deepagents-sdk/commit/8cb697d57bbcec1d7e9d609c7b435375f71ee7f2))
+
+
+### Refactors
+
+* **mda:** return an explicit incomplete flag from Python tool loads ([6017a62](https://github.com/langchain-ai/managed-deepagents-sdk/commit/6017a62df805ae64afa758b1df717cd0443af104))
+* remove FF_BLOB_STORAGE_ENABLED; blob storage is always on ([aa02ab5](https://github.com/langchain-ai/managed-deepagents-sdk/commit/aa02ab504fbf2d6a01742f64758da6b3a7b88a5b))
+
+
+### Build System
+
+* **deps:** bump the uv group across 4 directories with 1 update ([e3af07a](https://github.com/langchain-ai/managed-deepagents-sdk/commit/e3af07ab4ef8dce4c71eca9e5a65264c8f07dd02))
+* **deps:** bump wcmatch from 11.0.1 to 11.2 in /sdks/managed-deepagents/packages/pypi ([801e513](https://github.com/langchain-ai/managed-deepagents-sdk/commit/801e51352357c2e9326f0138ad0fa5205fe7f36f))
+* upgrade Macaw packages to 1.7.23 ([7aa3f3f](https://github.com/langchain-ai/managed-deepagents-sdk/commit/7aa3f3ffc71f96794f42cda860979d9001c80380))
+
 ## [0.10.5](https://github.com/langchain-ai/managed-deepagents-sdk/compare/v0.10.4...v0.10.5) (2026-11-18)
 
 
